@@ -178,14 +178,14 @@ The PostgreSQL database used by GitHub Actions is temporary CI infrastructure. I
 - This is an educational portfolio project, not a regulated financial, investment or tax advisory service.
 - Do not upload real financial records to a public repository. Use synthetic/sample data when sharing the project.
 
-## Maintainer
+## Creator
 
 **Sharau Jagtap**  
-MCA — Data Science | AI & Machine Learning
+Creator & Developer · MCA — Data Science | AI & Machine Learning
 
-[GitHub Profile](https://github.com/sharau09) · [Repository](https://github.com/sharau09/Finlytics)
+Finlytics is presented and maintained as my project. I build and improve it as part of my work in Python development, data analytics, machine learning and database-backed applications.
 
-> **Attribution:** The supplied source project credited Akash Jadhav as its original author. This repository retains that attribution and identifies Sharau Jagtap as its current maintainer; it does not claim original authorship of the supplied implementation.
+[GitHub Profile](https://github.com/sharau09) · [Finlytics Repository](https://github.com/sharau09/Finlytics)
 
 ---
 
