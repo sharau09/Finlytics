@@ -1,11 +1,11 @@
 import streamlit as st
 
 # ==========================================
-# FINSIGHT - PERSONAL FINANCE INTELLIGENCE
+# FINLYTICS - PERSONAL FINANCE INTELLIGENCE
 # ==========================================
 
 st.set_page_config(
-    page_title="FinSight | Personal Finance Intelligence",
+    page_title="Finlytics | Personal Finance Intelligence",
     page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded"
@@ -55,7 +55,7 @@ a.anchor-link { display: none !important; }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("FinSight")
+st.title("Finlytics")
 st.markdown("""
 <p style="color:#94A3B8;font-size:14px;margin-top:-12px;letter-spacing:2px;font-weight:600;">
 PERSONAL FINANCE INTELLIGENCE PLATFORM
@@ -63,9 +63,9 @@ PERSONAL FINANCE INTELLIGENCE PLATFORM
 """, unsafe_allow_html=True)
 st.divider()
 
-st.subheader("Welcome to FinSight")
+st.subheader("Welcome to Finlytics")
 st.write("Manage your finances, monitor spending behaviour, and transform transaction data into meaningful financial insights.")
-st.write("FinSight brings your financial information together to help you understand where your money goes.")
+st.write("Finlytics brings your financial information together to help you understand where your money goes.")
 
 st.markdown("## Platform Features")
 col1, col2, col3 = st.columns(3, gap="medium")
@@ -79,13 +79,13 @@ with col3:
 st.divider()
 st.subheader("About the Platform")
 st.write("""
-FinSight is a Personal Finance Intelligence Platform developed using Python, PostgreSQL, Pandas,
+Finlytics is a Personal Finance Intelligence Platform developed using Python, PostgreSQL, Pandas,
 Streamlit and Machine Learning.
 
 The platform helps users organise financial transactions, analyse spending behaviour, identify
 potentially unusual expenses and explore future spending trends.
 
-By combining database management, data analytics, visualisation and machine learning, FinSight
+By combining database management, data analytics, visualisation and machine learning, Finlytics
 transforms raw transaction records into meaningful financial insights.
 """)
 
@@ -114,7 +114,7 @@ with objective2:
 st.divider()
 st.markdown("""
 <div class="footer">
-<strong style="color:#E2E8F0;">FinSight</strong><br>
+<strong style="color:#E2E8F0;">Finlytics</strong><br>
 Personal Finance Intelligence Platform<br>
 Developed using Python, PostgreSQL, Pandas and Streamlit
 </div>
