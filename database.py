@@ -1,4 +1,4 @@
-"""PostgreSQL connection helpers for FinSight.
+"""PostgreSQL connection helpers for Finlytics.
 
 Configuration is read from DATABASE_URL or Streamlit secrets. No credentials
 are hard-coded in the source code.
