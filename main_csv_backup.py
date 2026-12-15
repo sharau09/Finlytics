@@ -4,11 +4,11 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 
 # ==========================================
-# FINSIGHT
+# FINLYTICS
 # ==========================================
 
 print("================================")
-print("          FINSIGHT")
+print("          FINLYTICS")
 print(" Personal Finance Intelligence")
 print("================================")
 
@@ -742,7 +742,7 @@ def load_expenses():
 while True:
 
     print("\n================================")
-    print("          FINSIGHT")
+    print("          FINLYTICS")
     print("================================")
 
     print("1. Add Expense")
@@ -799,7 +799,7 @@ while True:
     elif choice == "10":
 
         print(
-            "\nThank you for using FinSight!"
+            "\nThank you for using Finlytics!"
         )
 
         break
