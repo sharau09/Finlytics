@@ -1,0 +1,81 @@
+name: FinSight CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Compile all Python files
+        run: python -m compileall -q App.py main.py database.py pages
+
+      - name: Smoke-test Streamlit startup
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+          import time
+          import urllib.request
+
+          command = [
+              sys.executable, "-m", "streamlit", "run", "App.py",
+              "--server.headless=true",
+              "--server.address=127.0.0.1",
+              "--server.port=8501",
+              "--browser.gatherUsageStats=false",
+          ]
+          process = subprocess.Popen(
+              command,
+              stdout=subprocess.PIPE,
+              stderr=subprocess.STDOUT,
+              text=True,
+          )
+          try:
+              for _ in range(30):
+                  if process.poll() is not None:
+                      output = process.stdout.read() if process.stdout else ""
+                      raise RuntimeError(
+                          "Streamlit exited before becoming healthy:\\n" + output
+                      )
+                  try:
+                      with urllib.request.urlopen(
+                          "http://127.0.0.1:8501/_stcore/health", timeout=2
+                      ) as response:
+                          if response.status == 200:
+                              print("Streamlit health check passed.")
+                              break
+                  except Exception:
+                      time.sleep(2)
+              else:
+                  raise RuntimeError("Streamlit did not become healthy in 60 seconds.")
+          finally:
+              process.terminate()
+              try:
+                  process.wait(timeout=10)
+              except subprocess.TimeoutExpired:
+                  process.kill()
+          PY
