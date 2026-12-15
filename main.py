@@ -7,12 +7,12 @@ from database import get_connection
 
 
 # ==========================================
-# FINSIGHT - PERSONAL FINANCE INTELLIGENCE
+# FINLYTICS - PERSONAL FINANCE INTELLIGENCE
 # ==========================================
 
 def show_header():
     print("\n================================")
-    print("          FINSIGHT")
+    print("          FINLYTICS")
     print(" Personal Finance Intelligence")
     print("================================")
 
@@ -900,7 +900,7 @@ def visualize_expenses():
     if df is None or df.empty:
         return
 
-    print("\nOpening FinSight visual dashboard...")
+    print("\nOpening Finlytics visual dashboard...")
 
     df["month"] = (
         df["date"].dt.to_period("M").astype(str)
@@ -938,7 +938,7 @@ def visualize_expenses():
     )
 
     fig.suptitle(
-        "FinSight - Financial Analytics Dashboard",
+        "Finlytics - Financial Analytics Dashboard",
         fontsize=17,
         fontweight="bold"
     )
@@ -1083,7 +1083,7 @@ def main():
             edit_expense()
 
         elif choice == "15":
-            print("\nThank you for using FinSight!")
+            print("\nThank you for using Finlytics!")
             break
 
         else:
